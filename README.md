@@ -55,7 +55,11 @@ Cluster password
 
 ### cluster_options (hash) (optional)
 
-Other Cluster option parameters
+Other Ilios::Cassandra::Cluster options. Each key is a method name of the cluster and each value is its argument. Use an array for an option that takes several arguments, and null for one that takes none. Options covered by a dedicated parameter (hosts, port, keyspace, consistency, credentials) are rejected; use the dedicated parameter instead
+
+```
+cluster_options {"request_timeout": 30000, "tcp_keepalive": [true, 1800], "load_balance_round_robin": null}
+```
 
 Default value: `{}`.
 
